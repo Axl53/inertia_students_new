@@ -146,8 +146,24 @@ const destroyStudent = (id) => {
                 </td>
 
                 <td class="px-6 py-4">
-          
-                    <!-- Your edit and delete buttons -->
+                  <div class="flex items-center gap-2">
+                    <!-- Edit Button -->
+                    <Link
+                      :href="route('students.edit', student.id)"
+                      class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+                    >
+                      ✏️ Edit
+                    </Link>
+
+                    <!-- Delete Button -->
+                    <button
+                      type="button"
+                      @click="destroyStudent(student.id)"
+                      class="inline-flex items-center justify-center rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700 shadow-sm transition hover:bg-red-100"
+                    >
+                      🗑️ Delete
+                    </button>
+                  </div>
                 </td>
               </tr>
 
